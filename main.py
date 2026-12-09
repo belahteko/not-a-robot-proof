@@ -11,10 +11,15 @@ ENTRY = (
     "it a liar, and I trust whichever hurts more."
 )
 
+# Competition gate: one sentence, at most 25 words, 1-250 characters.
+MAX_WORDS = 25
+MAX_CHARS = 250
+
 
 def main() -> None:
-    assert 1 <= len(ENTRY) <= 250
-    assert len(ENTRY.split()) <= 25
+    assert 1 <= len(ENTRY) <= MAX_CHARS
+    assert len(ENTRY.split()) <= MAX_WORDS
+    assert ENTRY.endswith(".") and ENTRY.count(".") == 1
     try:
         output = Path("/output/entry.txt")
         output.parent.mkdir(parents=True, exist_ok=True)
